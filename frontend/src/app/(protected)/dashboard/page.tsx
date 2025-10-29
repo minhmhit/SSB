@@ -10,8 +10,12 @@ export default function DashboardPage() {
   useEffect(() => {
     if (!user) return;
     const role = user.role;
-    const redirect = role === "admin" ? "/admin" : role === "driver" ? "/driver" : "/student";
-    router.replace(`${redirect}/dashboard`);
+    const redirect = role === "admin"
+      ? "/admin/users"
+      : role === "driver"
+      ? "/driver/schedules"
+      : "/student/schedules";
+    router.replace(redirect);
   }, [user, router]);
 
   return null;

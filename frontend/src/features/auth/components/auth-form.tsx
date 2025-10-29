@@ -43,8 +43,13 @@ export function AuthForm({ mode = "login" as "login" | "register" }) {
       login(resp.user, resp.token);
       // Redirect theo role
       const role = resp.user.role;
-      const redirect = role === "admin" ? "/admin" : role === "driver" ? "/driver" : "/student";
-      router.replace(`${redirect}/dashboard`);
+      // Trang đích mặc định khả dụng theo mỗi role
+      const redirect = role === "admin"
+        ? "/admin/users"
+        : role === "driver"
+        ? "/driver/schedules"
+        : "/student/schedules";
+      router.replace(redirect);
     } catch (e: any) {
       setError(e?.response?.data?.message || "Có lỗi xảy ra");
     } finally {
@@ -63,8 +68,8 @@ export function AuthForm({ mode = "login" as "login" | "register" }) {
             <div className="space-y-1">
               <label className="text-sm" htmlFor="name">Họ tên</label>
               <Input id="name" {...form.register("name" as any)} />
-              {form.formState.errors?.["name" as any] && (
-                <p className="text-xs text-red-500">{String((form.formState.errors as any)["name"]?.message)}</p>
+              {(form.formState.errors as any)?.name && (
+                <p className="text-xs text-red-500">{String((form.formState.errors as any).name?.message)}</p>
               )}
             </div>
           )}
@@ -86,6 +91,9 @@ export function AuthForm({ mode = "login" as "login" | "register" }) {
             <div className="space-y-1">
               <label className="text-sm" htmlFor="role">Vai trò</label>
               <Input id="role" placeholder="student | driver | admin" {...form.register("role" as any)} />
+              {(form.formState.errors as any)?.role && (
+                <p className="text-xs text-red-500">{String((form.formState.errors as any).role?.message)}</p>
+              )}
             </div>
           )}
           {error && <p className="text-sm text-red-500">{error}</p>}

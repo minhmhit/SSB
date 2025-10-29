@@ -1,4 +1,5 @@
 import "@testing-library/jest-dom";
+declare const vi: any;
 
 // Mock next/navigation useRouter
 vi.mock("next/navigation", async () => {
